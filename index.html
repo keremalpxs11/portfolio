@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kerem Alp Özdemir — OSTİM Teknik Üniversitesi Bilgisayar Programcılığı öğrencisi. Kişisel portfolyo.">
+  <title>Kerem Alp Özdemir | Portfolyo</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="reading-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
+  <header class="header">
+    <nav class="nav container" aria-label="Ana menü" data-tr-aria="Ana menü" data-en-aria="Main navigation">
+      <a class="logo" href="#home" aria-label="Kerem Alp Özdemir"><span>KA</span>Ö<span class="logo-dot">.</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="#home" class="nav-link active" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
+        <a href="#about" class="nav-link" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+        <a href="#skills" class="nav-link" data-tr="Beceriler" data-en="Skills">Beceriler</a>
+        <a href="#projects" class="nav-link" data-tr="Projeler" data-en="Projects">Projeler</a>
+        <a href="#contact" class="nav-link" data-tr="İletişim" data-en="Contact">İletişim</a>
+      </div>
+      <div class="nav-actions">
+        <div class="languages notranslate" translate="no" role="group" aria-label="Dil seçimi" data-tr-aria="Dil seçimi" data-en-aria="Language">
+          <button class="language active" type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button class="language" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button id="theme-toggle" class="icon-button theme-button" type="button" aria-label="Açık temaya geç" title="Açık temaya geç">☀</button>
+        <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menüyü aç">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <!-- Ana sayfa: fotoğraf daha sonra eklenebilir. -->
+    <section id="home" class="hero">
+      <canvas id="particles" aria-hidden="true"></canvas>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="line"></span><span data-tr="MERHABA, BEN" data-en="HELLO, I'M">MERHABA, BEN</span></p>
+          <h1>Kerem Alp<br>Özdemir<span class="accent">.</span></h1>
+          <p class="hero-role" data-tr="Bilgisayar Programcılığı Öğrencisi" data-en="Computer Programming Student">Bilgisayar Programcılığı Öğrencisi</p>
+          <p class="hero-description" data-tr="OSTİM Teknik Üniversitesi’nde programlama öğreniyor, problem çözme becerilerimi geliştiriyor ve mühendislik alanında ilerlemeyi hedefliyorum." data-en="I'm studying programming at OSTİM Technical University, developing my problem-solving skills and working toward a future in engineering.">OSTİM Teknik Üniversitesi’nde programlama öğreniyor, problem çözme becerilerimi geliştiriyor ve mühendislik alanında ilerlemeyi hedefliyorum.</p>
+          <div class="hero-actions">
+            <a href="#projects" class="button primary" data-tr="Projelerimi incele" data-en="Explore my projects">Projelerimi incele</a>
+            <a href="#contact" class="button secondary" data-tr="İletişim" data-en="Contact">İletişim</a>
+          </div>
+          <div class="hero-meta">
+            <span><span class="meta-dot"></span><span data-tr="1. sınıf öğrencisi" data-en="First-year student">1. sınıf öğrencisi</span></span>
+            <span class="meta-separator"></span>
+            <span>OSTİM Teknik</span>
+          </div>
+        </div>
+        <!-- İnteraktif kod örneği: sekmeler ve örnek çıktı JavaScript ile çalışır. -->
+        <div class="editor-wrap">
+          <div class="editor">
+            <div class="editor-title">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span>kerem / workspace</span>
+              <span class="editor-symbol" aria-hidden="true">&lt;/&gt;</span>
+            </div>
+            <div class="editor-tabs" role="group" aria-label="Kod örneği" data-tr-aria="Kod örneği" data-en-aria="Code example">
+              <button class="code-tab active" type="button" data-code="c" aria-pressed="true"><span class="c-mark">C</span> hello.c</button>
+              <button class="code-tab" type="button" data-code="python" aria-pressed="false"><span class="py-mark">Py</span> hello.py</button>
+            </div>
+            <div class="editor-body" role="group" aria-label="Örnek kod" data-tr-aria="Örnek kod" data-en-aria="Sample code">
+              <div id="code-content" class="code-content">
+                <div class="code-line"><span class="line-number">1</span><code><span class="syntax-purple">#include</span> <span class="syntax-green">&lt;stdio.h&gt;</span></code></div>
+                <div class="code-line"><span class="line-number">2</span><code> </code></div>
+                <div class="code-line"><span class="line-number">3</span><code><span class="syntax-blue">int</span> <span class="syntax-yellow">main</span>() {</code></div>
+                <div class="code-line"><span class="line-number">4</span><code>  <span class="syntax-yellow">printf</span>(<span class="syntax-green">"Merhaba, Dünya!"</span>);</code></div>
+                <div class="code-line"><span class="line-number">5</span><code>  <span class="syntax-purple">return</span> <span class="syntax-orange">0</span>;</code></div>
+                <div class="code-line"><span class="line-number">6</span><code>}</code></div>
+              </div>
+              <div class="editor-toolbar">
+                <span class="editor-caption" data-tr="Temel kod örneği" data-en="Basic code example">Temel kod örneği</span>
+                <button class="run-button" id="run-code" type="button"><span aria-hidden="true">▶</span><span data-tr="Çıktıyı göster" data-en="Show output">Çıktıyı göster</span></button>
+              </div>
+            </div>
+            <div class="terminal">
+              <div class="terminal-label"><span class="terminal-indicator"></span><span data-tr="ÖRNEK ÇIKTI" data-en="SAMPLE OUTPUT">ÖRNEK ÇIKTI</span></div>
+              <p id="code-output" role="status"><span class="prompt">$</span> <span data-tr="Çıktıyı görmek için butona tıkla." data-en="Click the button to see the output.">Çıktıyı görmek için butona tıkla.</span></p>
+            </div>
+            <div class="editor-status"><span>UTF-8</span><span id="editor-language">C</span><span>VS Code</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="container hero-bottom"><a href="#about" class="scroll-link"><span class="mouse-icon" aria-hidden="true"></span><span data-tr="Daha fazlası" data-en="Discover more">Daha fazlası</span></a></div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="line"></span><span data-tr="BEN KİMİM?" data-en="WHO AM I?">BEN KİMİM?</span></p>
+          <h2 data-tr="Hakkımda" data-en="About me">Hakkımda</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <h3 data-tr="Merakla öğreniyor, adım adım ilerliyorum." data-en="Learning with curiosity, one step at a time.">Merakla öğreniyor, adım adım ilerliyorum.</h3>
+            <p data-tr="Ben Kerem Alp Özdemir. OSTİM Teknik Üniversitesi Bilgisayar Programcılığı bölümünde 1. sınıf öğrencisiyim. C ve Python dilleriyle programlama temellerimi geliştiriyorum." data-en="I'm Kerem Alp Özdemir, a first-year Computer Programming student at OSTİM Technical University. I'm building my programming foundations with C and Python.">Ben Kerem Alp Özdemir. OSTİM Teknik Üniversitesi Bilgisayar Programcılığı bölümünde 1. sınıf öğrencisiyim. C ve Python dilleriyle programlama temellerimi geliştiriyorum.</p>
+            <p data-tr="Kariyer hedefim mühendislik alanında ilerlemek. Eğitimim boyunca öğrendiklerimi uygulamaya dönüştürmeyi ve kendi projelerimi geliştirmeyi amaçlıyorum." data-en="My career goal is to progress in engineering. Throughout my education, I aim to put what I learn into practice and develop my own projects.">Kariyer hedefim mühendislik alanında ilerlemek. Eğitimim boyunca öğrendiklerimi uygulamaya dönüştürmeyi ve kendi projelerimi geliştirmeyi amaçlıyorum.</p>
+<p data-tr="Savunma sanayisi, uzay ve havacılık, siber güvenlik ve yapay zekâ teknolojilerine ilgi duyuyorum. DGS ile mühendislik lisans eğitimine geçmeyi ve yazılım bilgimi mühendislik problemlerine uygulamayı hedefliyorum." data-en="I am interested in defense technology, space and aviation, cybersecurity and artificial intelligence. I aim to pursue an engineering degree through the DGS transfer exam and apply software knowledge to engineering problems.">Savunma sanayisi, uzay ve havacılık, siber güvenlik ve yapay zekâ teknolojilerine ilgi duyuyorum. DGS ile mühendislik lisans eğitimine geçmeyi ve yazılım bilgimi mühendislik problemlerine uygulamayı hedefliyorum.</p>
+          </div>
+          <aside class="education-card">
+            <div class="education-top"><div class="monogram" aria-hidden="true">KA<span>Ö</span></div><div><p class="small-label" data-tr="EĞİTİM" data-en="EDUCATION">EĞİTİM</p><h3 data-tr="OSTİM Teknik Üniversitesi" data-en="OSTİM Technical University">OSTİM Teknik Üniversitesi</h3></div></div>
+            <div class="education-detail"><span data-tr="Bölüm" data-en="Program">Bölüm</span><strong data-tr="Bilgisayar Programcılığı" data-en="Computer Programming">Bilgisayar Programcılığı</strong></div>
+            <div class="education-detail"><span data-tr="Sınıf" data-en="Year">Sınıf</span><strong data-tr="1. sınıf" data-en="First year">1. sınıf</strong></div>
+            <div class="education-detail"><span data-tr="Hedef" data-en="Goal">Hedef</span><strong data-tr="Mühendislik" data-en="Engineering">Mühendislik</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+<nav class="vindex" aria-label="Portfolio sections"><a href="#terminal" data-tr="Terminal" data-en="Terminal">Terminal</a><a href="#interests"><span data-tr="İlgi alanları" data-en="Interests">İlgi alanları</span></a><a href="#roadmap"><span data-tr="Kariyer" data-en="Career">Kariyer</span></a><a href="#personal"><span data-tr="Kişisel" data-en="Personal">Kişisel</span></a><a href="#blog"><span data-tr="Blog" data-en="Blog">Blog</span></a></nav>
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="line"></span><span data-tr="TEKNOLOJİLER" data-en="TECHNOLOGIES">TEKNOLOJİLER</span></p>
+          <h2 data-tr="Teknik becerilerim" data-en="Technical skills">Teknik becerilerim</h2>
+          <p data-tr="Programlama temellerimi geliştirdiğim diller ve bu sitede kullandığım teknolojiler." data-en="The languages I'm learning and the technologies used on this website.">Programlama temellerimi geliştirdiğim diller ve bu sitede kullandığım teknolojiler.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card">
+            <div class="skill-icon c-icon" aria-hidden="true">C</div>
+            <h3>C</h3><p data-tr="Algoritmalar, temel programlama yapıları ve mantıksal düşünme." data-en="Algorithms, fundamental programming structures and logical thinking.">Algoritmalar, temel programlama yapıları ve mantıksal düşünme.</p>
+            <div class="tags"><span data-tr="Programlama" data-en="Programming">Programlama</span><span data-tr="Öğreniyorum" data-en="Learning">Öğreniyorum</span></div>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon python-icon" aria-hidden="true">Py</div>
+            <h3>Python</h3><p data-tr="Programlama mantığını ve problem çözme becerilerimi geliştirmek." data-en="Developing my programming logic and problem-solving skills.">Programlama mantığını ve problem çözme becerilerimi geliştirmek.</p>
+            <div class="tags"><span data-tr="Programlama" data-en="Programming">Programlama</span><span data-tr="Öğreniyorum" data-en="Learning">Öğreniyorum</span></div>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon web-icon" aria-hidden="true">&lt;/&gt;</div>
+            <h3 data-tr="Web teknolojileri" data-en="Web technologies">Web teknolojileri</h3><p data-tr="Bu portfolyonun yapısı, görünümü ve kullanıcı etkileşimleri." data-en="The structure, visual design and interactions of this portfolio.">Bu portfolyonun yapısı, görünümü ve kullanıcı etkileşimleri.</p>
+            <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+          </article>
+        </div>
+        <div class="tool-strip"><span class="tool-icon" aria-hidden="true">&gt;_</span><span data-tr="Kullandığım kod editörü" data-en="My code editor">Kullandığım kod editörü</span><strong>Visual Studio Code</strong></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="line"></span><span data-tr="UYGULAMALAR" data-en="MY WORK">UYGULAMALAR</span></p>
+          <h2 data-tr="Projelerim" data-en="Projects">Projelerim</h2>
+          <p data-tr="Proje geliştirme yolculuğumun ilk adımı." data-en="The first step of my project development journey.">Proje geliştirme yolculuğumun ilk adımı.</p>
+        </div>
+        <article class="project-card">
+          <div class="project-art" aria-hidden="true">
+            <div class="mini-browser">
+              <div class="mini-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>portfolio / index.html</span></div>
+              <div class="mini-content"><div class="mini-nav">KAÖ<span>.</span></div><div class="mini-hero"><div><div class="mini-hello" data-tr="MERHABA, BEN" data-en="HELLO, I'M">MERHABA, BEN</div><div class="mini-name">Kerem Alp<br>Özdemir<span>.</span></div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-button"></div></div><div class="mini-code"><span>&lt;html&gt;</span><span>&nbsp; &lt;body&gt;</span><span>&nbsp; &nbsp; Hello!</span><span>&nbsp; &lt;/body&gt;</span><span>&lt;/html&gt;</span></div></div></div>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-type"><span class="meta-dot"></span><span data-tr="WEB TEKNOLOJİLERİ · FİNAL PROJESİ" data-en="WEB TECHNOLOGIES · FINAL PROJECT">WEB TEKNOLOJİLERİ · FİNAL PROJESİ</span></div>
+            <h3 data-tr="Kişisel portfolyo sitesi" data-en="Personal portfolio website">Kişisel portfolyo sitesi</h3>
+            <p data-tr="Eğitimimi, becerilerimi ve kariyer hedeflerimi tanıtan iki dilli, mobil uyumlu kişisel web sitem. HTML, CSS ve JavaScript kullanılarak geliştirilen ilk portfolyo çalışmam." data-en="My bilingual, responsive website presenting my education, skills and career goals. My first portfolio project, built with HTML, CSS and JavaScript.">Eğitimimi, becerilerimi ve kariyer hedeflerimi tanıtan iki dilli, mobil uyumlu kişisel web sitem. HTML, CSS ve JavaScript kullanılarak geliştirilen ilk portfolyo çalışmam.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <a class="button secondary project-link" href="#home" data-tr="Siteyi incele" data-en="Explore website">Siteyi incele</a>
+          </div>
+        </article>
+        <article class="project-card added-project">
+          <div class="project-art"><img class="project-shot" src="assets/projects/kiosk.jpg" width="1000" height="738" alt="Hastane kiosk servisinin gerçek terminal görüntüsü" data-tr-aria="Hastane kiosk servisinin gerçek terminal görüntüsü" data-en-aria="Actual hospital kiosk service terminal screenshot" loading="lazy"></div>
+          <div class="project-content"><div class="project-type" data-tr="FİNAL PROJESİ · 2026" data-en="FINAL PROJECT · 2026">FİNAL PROJESİ · 2026</div><h3 data-tr="Hastane Sıra Alma Sistemi" data-en="Hospital Queue Kiosk">Hastane Sıra Alma Sistemi</h3><p data-tr="Linux üzerinde çalışan istemci-sunucu tabanlı sıra yönetimi: sıra alma, listeleme, çağırma ve servis yönetimi." data-en="Linux client-server queue management: issuing, listing and calling tickets, and service management.">Linux üzerinde çalışan istemci-sunucu tabanlı sıra yönetimi: sıra alma, listeleme, çağırma ve servis yönetimi.</p><div class="tags"><span>Python</span><span>Linux</span><span>systemd</span><span>JSON</span><span>Unix Socket</span></div><details><summary data-tr="Proje detayları ve demo" data-en="Project details and demo">Proje detayları ve demo</summary><p data-tr="Eş zamanlı istemciler, FIFO, kalıcı kayıtlar ve otomatik testler. Aşağıdaki demo gerçek Python servisi değil, tarayıcı simülasyonudur." data-en="Concurrent clients, FIFO, persistent records and automated tests. This browser demo is a simulation, not the actual Python service.">Eş zamanlı istemciler, FIFO, kalıcı kayıtlar ve otomatik testler. Aşağıdaki demo gerçek Python servisi değil, tarayıcı simülasyonudur.</p><div class="kiosk-demo"><button type="button" class="button secondary" id="kiosk-add" data-tr="Sıra al" data-en="Take ticket">Sıra al</button><button type="button" class="button secondary" id="kiosk-next" data-tr="Sıradakini çağır" data-en="Call next">Sıradakini çağır</button><p id="kiosk-status" role="status" aria-live="polite">—</p></div></details></div>
+        </article>
+        <article class="project-card added-project"><div class="project-art"><img class="project-shot game-preview" src="assets/projects/oyun.jpg" width="490" height="965" loading="lazy" alt="Dijital Oyun Zirvesi 2026 proje önizlemesi" data-alt-tr="Dijital Oyun Zirvesi 2026 proje önizlemesi" data-alt-en="Digital Gaming Summit 2026 project preview"></div><div class="project-content"><div class="project-type" data-tr="BTO 125 · VİZE PROJESİ · 2026" data-en="BTO 125 · MIDTERM PROJECT · 2026">BTO 125 · VİZE PROJESİ · 2026</div><h3 data-tr="Dijital Oyun Zirvesi 2026" data-en="Digital Gaming Summit 2026">Dijital Oyun Zirvesi 2026</h3><p data-tr="Etkinlik programı ve katılımcı kayıt arayüzü içeren HTML ve CSS projesi." data-en="An HTML and CSS project featuring an event schedule and participant registration interface.">Etkinlik programı ve katılımcı kayıt arayüzü içeren HTML ve CSS projesi.</p><div class="tags"><span>HTML5</span><span>CSS3</span><span>Flexbox</span><span>SVG</span></div><details><summary data-tr="Proje detayları" data-en="Project details">Proje detayları</summary><p data-tr="Tablo, form, SVG logo ve CSS geçişleri. Demo gerçek kayıt veya veri gönderimi yapmaz; özgün proje Türkçedir." data-en="Table, form, SVG logo and CSS transitions. The demo does not register or transmit data; the original project is in Turkish.">Tablo, form, SVG logo ve CSS geçişleri. Demo gerçek kayıt veya veri gönderimi yapmaz; özgün proje Türkçedir.</p></details><a class="button secondary project-link" href="projects/oyun/index.html" target="_blank" rel="noopener noreferrer" data-tr="Demoyu aç" data-en="Open demo">Demoyu aç</a></div></article>
+        <p class="project-note" data-tr="Yeni projeler geliştirdikçe bu bölümü güncelleyeceğim." data-en="I'll update this section as I develop new projects.">Yeni projeler geliştirdikçe bu bölümü güncelleyeceğim.</p>
+      </div>
+    </section>
+
+<section id="terminal" class="section section-alt"><div class="container"><div class="section-heading"><h2 data-tr="Etkileşimli terminal" data-en="Interactive terminal">Etkileşimli terminal</h2><p data-tr="Beni komutlarla keşfet. Bu terminal yalnızca site içi komutları çalıştırır." data-en="Explore my portfolio with commands. This terminal runs only built-in website commands.">Beni komutlarla keşfet. Bu terminal yalnızca site içi komutları çalıştırır.</p></div><div class="live-terminal"><div class="terminal-bar"><span class="window-dots"><i></i><i></i><i></i></span> kerem@portfolio:~</div><div id="terminal-output" role="log" aria-live="polite" tabindex="0"></div><form id="terminal-form"><label for="terminal-input">$</label><input id="terminal-input" autocomplete="off" spellcheck="false" maxlength="100" data-tr-aria="Terminal komutu" data-en-aria="Terminal command" aria-label="Terminal komutu" placeholder="help"><button type="submit" data-tr="Çalıştır" data-en="Run">Çalıştır</button></form><div class="terminal-shortcuts"><button type="button" data-command="help">help</button><button type="button" data-command="about">about</button><button type="button" data-command="skills">skills</button><button type="button" data-command="career">career</button><button type="button" data-command="contact">contact</button><button type="button" data-command="clear">clear</button></div></div></div></section>
+<section id="interests" class="section section-alt"><div class="container"><div class="section-heading"><h2 data-tr="Teknolojik ilgi alanlarım" data-en="Technology interests">Teknolojik ilgi alanlarım</h2></div><div class="vgrid"><article class="vcard"><span class="vmark" aria-hidden="true">01</span><h3 data-tr="Savunma sanayisi" data-en="Defense industry">Savunma sanayisi</h3><p data-tr="Savunma teknolojileri ve mühendislik yazılımları." data-en="Defense technology and engineering software.">Savunma teknolojileri ve mühendislik yazılımları.</p></article><article class="vcard"><span class="vmark" aria-hidden="true">02</span><h3 data-tr="Uzay ve havacılık" data-en="Space and aviation">Uzay ve havacılık</h3><p data-tr="Uydu, uçak ve uzay teknolojileri." data-en="Satellite, aircraft and space technology.">Uydu, uçak ve uzay teknolojileri.</p></article><article class="vcard"><span class="vmark" aria-hidden="true">03</span><h3 data-tr="Siber güvenlik" data-en="Cybersecurity">Siber güvenlik</h3><p data-tr="Güvenli sistemler ve bilgi güvenliği." data-en="Secure systems and information security.">Güvenli sistemler ve bilgi güvenliği.</p></article><article class="vcard"><span class="vmark" aria-hidden="true">04</span><h3 data-tr="Yapay zekâ" data-en="Artificial intelligence">Yapay zekâ</h3><p data-tr="Veri, öğrenen sistemler ve yazılım uygulamaları." data-en="Data, learning systems and software applications.">Veri, öğrenen sistemler ve yazılım uygulamaları.</p></article><article class="vcard"><span class="vmark" aria-hidden="true">05</span><h3 data-tr="Yazılım" data-en="Software">Yazılım</h3><p data-tr="C, Python ve problem çözme." data-en="C, Python and problem solving.">C, Python ve problem çözme.</p></article><article class="vcard"><span class="vmark" aria-hidden="true">06</span><h3 data-tr="Mühendislik" data-en="Engineering">Mühendislik</h3><p data-tr="Teknolojik problemlere çözüm geliştirme." data-en="Developing solutions to technical problems.">Teknolojik problemlere çözüm geliştirme.</p></article></div><h3 class="vsub" data-tr="İlgilendiğim şirketler" data-en="Companies of interest">İlgilendiğim şirketler</h3><p class="vintro" data-tr="Takip etmek istediğim kuruluşlar; herhangi bir iş veya kurum bağlantısı ifade etmez." data-en="Organizations I am interested in following; no employment or affiliation is implied.">Takip etmek istediğim kuruluşlar; herhangi bir iş veya kurum bağlantısı ifade etmez.</p><div class="vcompanies"><a class="vwordmark" href="https://www.aselsan.com/" target="_blank" rel="noopener noreferrer">ASELSAN</a><a class="vwordmark" href="https://www.tusas.com/" target="_blank" rel="noopener noreferrer">TUSAŞ</a><a class="vwordmark" href="https://www.roketsan.com.tr/" target="_blank" rel="noopener noreferrer">ROKETSAN</a><a class="vwordmark" href="https://baykartech.com/" target="_blank" rel="noopener noreferrer">BAYKAR</a><a class="vwordmark" href="https://www.havelsan.com.tr/" target="_blank" rel="noopener noreferrer">HAVELSAN</a><a class="vwordmark" href="https://www.tei.com.tr/" target="_blank" rel="noopener noreferrer">TEI</a></div></div></section><section id="roadmap" class="section"><div class="container"><div class="section-heading"><h2 data-tr="Kariyer yol haritam" data-en="Career roadmap">Kariyer yol haritam</h2></div><div class="vroad"><article class="vcard"><span class="vmark" aria-hidden="true">01</span><h3 data-tr="Şu an" data-en="Now">Şu an</h3><p data-tr="Bilgisayar Programcılığı eğitimim ve programlama temelleri." data-en="Computer Programming studies and programming foundations.">Bilgisayar Programcılığı eğitimim ve programlama temelleri.</p></article><article class="vcard"><span class="vmark" aria-hidden="true">02</span><h3 data-tr="Gelişim" data-en="Development">Gelişim</h3><p data-tr="Kişisel projeler ve staj deneyimi kazanma hedefi." data-en="Aim to build personal projects and gain internship experience.">Kişisel projeler ve staj deneyimi kazanma hedefi.</p></article><article class="vcard"><span class="vmark" aria-hidden="true">03</span><h3 data-tr="DGS" data-en="Transfer exam">DGS</h3><p data-tr="Mühendislik lisans eğitimine geçiş hedefi." data-en="Aim to transfer to an engineering degree.">Mühendislik lisans eğitimine geçiş hedefi.</p></article><article class="vcard"><span class="vmark" aria-hidden="true">04</span><h3 data-tr="Kariyer" data-en="Career">Kariyer</h3><p data-tr="Savunma, uzay ve havacılık teknolojilerinde ilerleme hedefi." data-en="Aim to progress in defense, space and aviation technology.">Savunma, uzay ve havacılık teknolojilerinde ilerleme hedefi.</p></article></div></div></section><section id="personal" class="section section-alt"><div class="container"><div class="section-heading"><h2 data-tr="Diller ve kişisel ilgi alanlarım" data-en="Languages and personal interests">Diller ve kişisel ilgi alanlarım</h2></div><div class="vgrid"><article class="vcard"><span class="vmark" aria-hidden="true">TR</span><h3 data-tr="Türkçe" data-en="Turkish">Türkçe</h3><p data-tr="Ana dil" data-en="Native language">Ana dil</p></article><article class="vcard"><span class="vmark" aria-hidden="true">EN</span><h3 data-tr="İngilizce" data-en="English">İngilizce</h3><p data-tr="B1 – Orta seviye (kişisel değerlendirme)" data-en="B1 – Intermediate (self-assessed)">B1 – Orta seviye (kişisel değerlendirme)</p></article><article class="vcard"><span class="vmark" aria-hidden="true">+</span><h3 data-tr="Hobiler" data-en="Hobbies">Hobiler</h3><p data-tr="Spor, teknoloji ve yatırım." data-en="Sports, technology and investing.">Spor, teknoloji ve yatırım.</p></article></div></div></section><section id="blog" class="section"><div class="container"><div class="section-heading"><h2 data-tr="Teknoloji blogu" data-en="Technology blog">Teknoloji blogu</h2></div><p class="vintro" data-tr="Henüz yayımlanmış yazım yok. Aşağıdaki başlıklar gelecekteki yazılar için taslak fikirlerdir." data-en="No articles published yet. The following are ideas for future posts.">Henüz yayımlanmış yazım yok. Aşağıdaki başlıklar gelecekteki yazılar için taslak fikirlerdir.</p><div class="vgrid"><details class="vcard"><summary><span data-tr="Savunma teknolojilerinde yazılım" data-en="Software in defense technology">Savunma teknolojilerinde yazılım</span></summary><p data-tr="Yazılımın mühendislikteki rolü üzerine araştırma planı." data-en="Research plan on the role of software in engineering.">Yazılımın mühendislikteki rolü üzerine araştırma planı.</p></details><details class="vcard"><summary><span data-tr="Uzay teknolojilerine giriş" data-en="Introduction to space technology">Uzay teknolojilerine giriş</span></summary><p data-tr="Uydu sistemleri üzerine araştırma planı." data-en="Research plan on satellite systems.">Uydu sistemleri üzerine araştırma planı.</p></details><details class="vcard"><summary><span data-tr="Siber güvenlik ve yapay zekâ" data-en="Cybersecurity and AI">Siber güvenlik ve yapay zekâ</span></summary><p data-tr="Güvenli yazılım ve yapay zekâ üzerine araştırma planı." data-en="Research plan on secure software and AI.">Güvenli yazılım ve yapay zekâ üzerine araştırma planı.</p></details></div></div></section>
+    <section id="contact" class="section section-alt">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-heading"><p class="eyebrow"><span class="line"></span><span data-tr="BAĞLANTI KURALIM" data-en="LET'S CONNECT">BAĞLANTI KURALIM</span></p><h2 data-tr="İletişim" data-en="Contact">İletişim</h2></div>
+          <p class="contact-description" data-tr="Soru ve görüşleriniz için aşağıdaki formu kullanarak bir mesaj taslağı hazırlayabilirsiniz." data-en="You can prepare a draft message using the form for questions or feedback.">Soru ve görüşleriniz için aşağıdaki formu kullanarak bir mesaj taslağı hazırlayabilirsiniz.</p>
+          <div class="contact-links"><a class="contact-link" href="mailto:260501014@ostimteknik.edu.tr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 5 9 8 9-8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><strong data-tr="Öğrenci e-postası" data-en="Student email">Öğrenci e-postası</strong><small>260501014@ostimteknik.edu.tr</small></span></a><a class="contact-link" href="https://github.com/keremalpxs11" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.57 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.33-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span><strong data-tr="GitHub" data-en="GitHub">GitHub</strong><small>keremalpxs11</small></span></a><a class="contact-link" href="https://www.linkedin.com/in/kerem-alp-%C3%B6zdemir-86973b36a/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3ZM6.5 7.7a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.2c0-1.4-.5-2-1.5-2s-1.8.8-1.8 2V19h-3V9h3v1.3a3.4 3.4 0 0 1 3-1.6c2 0 3.3 1.3 3.3 4Z"/></svg><span><strong data-tr="LinkedIn" data-en="LinkedIn">LinkedIn</strong><small>Kerem Alp Özdemir</small></span></a></div>
+          <div class="contact-notice"><span class="notice-icon" aria-hidden="true">i</span><p data-tr="Form yalnızca mesaj taslağı hazırlar. Doğrudan iletişim için e-posta bağlantısını kullanabilirsiniz." data-en="The form only prepares a draft. Use the email link to contact me directly.">Form yalnızca mesaj taslağı hazırlar. Doğrudan iletişim için e-posta bağlantısını kullanabilirsiniz.</p></div>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <div class="form-row">
+            <label for="name" data-tr="Ad Soyad" data-en="Full name">Ad Soyad</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="100" placeholder="Adınız ve soyadınız" data-tr-placeholder="Adınız ve soyadınız" data-en-placeholder="Your full name">
+          </div>
+          <div class="form-row">
+            <label for="email" data-tr="E-posta" data-en="Email">E-posta</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="ornek@eposta.com" data-tr-placeholder="ornek@eposta.com" data-en-placeholder="example@email.com">
+          </div>
+          <div class="form-row">
+            <label for="message" data-tr="Mesajınız" data-en="Message">Mesajınız</label>
+            <textarea id="message" name="message" rows="4" required maxlength="2000" placeholder="Mesajınızı yazın..." data-tr-placeholder="Mesajınızı yazın..." data-en-placeholder="Write your message..."></textarea>
+          </div>
+          <button class="button primary" type="submit" data-tr="Mesaj taslağı hazırla" data-en="Prepare message draft">Mesaj taslağı hazırla</button>
+          <div id="draft-panel" class="draft-panel" hidden>
+            <p id="draft-status" role="status"></p>
+            <textarea id="draft-text" rows="5" readonly aria-label="Mesaj taslağı" data-tr-aria="Mesaj taslağı" data-en-aria="Message draft"></textarea>
+            <button class="button secondary" id="copy-draft" type="button" data-tr="Taslağı kopyala" data-en="Copy draft">Taslağı kopyala</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-layout"><a class="logo" href="#home" aria-label="Kerem Alp Özdemir">KAÖ<span class="logo-dot">.</span></a><span>V1.3.4 · © <span id="year">2026</span> Kerem Alp Özdemir</span><span class="footer-tech" data-tr="HTML, CSS ve JavaScript ile geliştirildi." data-en="Built with HTML, CSS and JavaScript.">HTML, CSS ve JavaScript ile geliştirildi.</span></div></footer>
+  <button id="back-top" type="button" class="back-top icon-button" aria-label="Yukarı çık" data-tr-aria="Yukarı çık" data-en-aria="Back to top" hidden>↑</button>
+</body>
+</html>

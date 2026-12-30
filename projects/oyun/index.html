@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSTİM Teknik Üniversitesi - Dijital Oyun Zirvesi 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ana-kutu"><p role="note" style="padding:10px;text-align:center">Öğrenci projesi demosu — gerçek kayıt yapılmaz. Lütfen örnek bilgiler kullanın.</p>
+
+        
+        <span class="koseli-rozet">ÜCRETSİZ</span>
+
+        
+        <header class="ust-bolum">
+            <div class="baslik-ust-satir">
+                <svg class="okul-logosu" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OSTİM Teknik Üniversitesi Logosu">
+                    <path d="M 52 6 A 44 44 0 0 1 94 48 L 72 48 A 22 22 0 0 0 52 28 Z" fill="#84142d"/>
+                    <path d="M 18 48 A 32 32 0 0 1 48 18 L 48 28 A 22 22 0 0 0 28 48 Z" fill="#84142d"/>
+                    <path d="M 48 86 A 38 38 0 0 1 12 52 L 28 52 A 22 22 0 0 0 48 72 Z" fill="#84142d"/>
+                    <path d="M 86 52 A 34 34 0 0 1 52 86 L 52 72 A 20 20 0 0 0 72 52 Z" fill="#84142d"/>
+                    <circle cx="50" cy="50" r="12" fill="#84142d"/>
+                </svg>
+                <h1>OSTİM Teknik Üniversitesi Dijital Oyun Zirvesi 2026</h1>
+            </div>
+            <p class="etkinlik-yeri">28 Aralık 2026 | Ana Kampüs Konferans Salonu</p>
+            <p class="kurumsal-slogan">"Hayal Et, Tasarla, Kodla: Geleceğin Oyun Dünyası Burada!"</p>
+        </header>
+
+       
+        <main class="icerik-alani">
+
+            
+            <section class="program-bolumu">
+                <h2>Zirve Etkinlik Programı</h2>
+                <table class="etkinlik-tablosu">
+                    <thead>
+                        <tr>
+                            <th scope="col">Saat</th>
+                            <th scope="col">Oturum ve Konuşma Başlığı</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>10:00</strong></td>
+                            <td>Açılış Konuşması: Türkiye Oyun Ekosistemi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>11:30</strong></td>
+                            <td>Atölye: Oyun Motorları ve Temel Mekanikler</td>
+                        </tr>
+                        <tr>
+                            <td><strong>14:00</strong></td>
+                            <td>Panel: Bağımsız Oyun Geliştirici Deneyimleri</td>
+                        </tr>
+                        <tr>
+                            <td><strong>15:45</strong></td>
+                            <td>Kapanış ve Katılım Belgesi Takdimi</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            
+            <section class="form-bolumu">
+                <h2>Katılımcı Kayıt Formu</h2>
+
+                <form action="#kayit-onay" class="basvuru-formu" onsubmit="location.hash='kayit-onay'; return false;">
+
+                    <div class="alan-grubu">
+                        <label for="katilimci-ad">Ad Soyad</label>
+                        <input type="text" id="katilimci-ad" placeholder="Adınızı ve soyadınızı giriniz" required>
+                    </div>
+
+                    <div class="alan-grubu">
+                        <label for="katilimci-mail">E-posta Adresi</label>
+                        <input type="email" id="katilimci-mail" placeholder="ornek@ostimteknik.edu.tr" required>
+                    </div>
+
+                    <fieldset class="secim-cercevesi">
+                        <legend>Katılımcı Türü</legend>
+
+                        <div class="secenek-satiri">
+                            <input type="radio" id="secim-ogrenci" name="katilimci_tipi" value="ogrenci" required>
+                            <label for="secim-ogrenci">Öğrenci</label>
+                        </div>
+
+                        <div class="secenek-satiri">
+                            <input type="radio" id="secim-akademisyen" name="katilimci_tipi" value="akademisyen">
+                            <label for="secim-akademisyen">Akademisyen</label>
+                        </div>
+
+                        <div class="secenek-satiri">
+                            <input type="radio" id="secim-misafir" name="katilimci_tipi" value="misafir">
+                            <label for="secim-misafir">Misafir</label>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="gonder-butonu">Kayıt Ol</button>
+
+                    <div id="kayit-onay" class="onay-bildirimi">
+                        <span class="onay-ikonu">✓</span>
+                        <h3>Demo formu tamamlandı!</h3>
+                        <p>Bu bir önizlemedir; gerçek kayıt oluşturulmadı.</p>
+                    </div>
+
+                </form>
+            </section>
+
+        </main>
+
+        
+        <footer class="alt-bolum">
+            <p>Bilişim Teknolojileri Meslek Yüksekokulu (BTMYO)</p>
+            <p>&copy; 2026 OSTİM Teknik Üniversitesi. Tüm Hakları Saklıdır.</p>
+            <p>Tasarım: Kerem Alp Özdemir - Bilgisayar Programcılığı</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
