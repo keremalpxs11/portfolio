@@ -1,0 +1,202 @@
+/* ATMACA — oyuna ait katmanlar portföyün dış görünümünden bağımsız. */
+#game-window{
+  --pad:clamp(21px,4.2vw,90px);--ceiling:max(3.8dvh,env(safe-area-inset-top),18px);
+  --ice:#66e6ff;--pale:#c0d2e3;--edge:#abdfff42;--unit:44px;
+  position:fixed;margin:0;inset:0;border:0;border-radius:0;max-width:none;max-height:none;
+  width:100%;height:100vh;height:100dvh;background:#020919;color:#f3fbff;color-scheme:dark;
+  -webkit-user-select:none;user-select:none;line-height:1.4
+}
+#flight,.hangar-shade,#hangar,.flight-hud,.report-wrap{position:absolute;inset:0;width:100%;height:100%}
+.flight-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#game-window{overflow:clip}
+#game-window[data-course="1"] .flight-vista{filter:hue-rotate(-21deg) brightness(.73) saturate(1.25)}
+#game-window[data-course="2"] .flight-vista{filter:hue-rotate(43deg) saturate(1.35) brightness(.88)}
+#livery{width:auto;padding:0 14px;font-size:.91rem}
+#livery[aria-pressed=true]{color:#fff;border-color:#efedffbb;background:#05080e}
+@media(max-width:940px){
+  #livery{width:var(--unit);padding:0}
+  #livery span{display:none}
+}
+@media(max-width:355px){.flight-brand{font-size:.89rem;gap:3px}.flight-brand img{width:26px}}
+.flight-vista{position:absolute;inset:0;background:linear-gradient(#06163325,#02102233 48%,#010a20c4),url(assets/vadi.webp) 60% center/cover no-repeat;will-change:transform}
+#game-window:is([data-stage=menu],[data-stage=help]) .flight-vista{background:linear-gradient(transparent 50%,#01091844),url(assets/vadi.webp) 56% center/cover no-repeat}
+#flight{outline:none;touch-action:none}
+#game-window[data-stage=run] #flight{cursor:crosshair}
+.hangar-shade{background:linear-gradient(90deg,#020814f7,#020917c4 27%,#02091700 55%),linear-gradient(0deg,#010917f5,transparent 33%);pointer-events:none}
+#game-window:not([data-stage=menu]) .hangar-shade{display:none}
+.flight-brand,.flight-tools,#game-window>.close{position:absolute;top:var(--ceiling);height:var(--unit);z-index:4}
+.flight-brand{left:var(--pad);display:flex;gap:11px;align-items:center;font:700 1.36rem var(--space);letter-spacing:-.025em}
+.flight-brand span{font:400 .81rem var(--mono);padding-left:16px;border-left:1px solid var(--edge);letter-spacing:.17em;color:var(--ice);margin-left:4px}
+.flight-tools{right:calc(var(--pad) + var(--unit) + 10px);display:flex;gap:10px}
+#game-window>.close{right:var(--pad)}
+.instrument,#game-window>.close{width:var(--unit);height:var(--unit);border-radius:9px;background:#0411219e;border:1px solid var(--edge);display:flex;justify-content:center;gap:10px;align-items:center;backdrop-filter:blur(12px);transition:background .16s,color .16s,border-color .16s}
+.instrument:is(:focus-visible,:hover),#game-window>.close:hover{border-color:var(--ice);background:#112a3c;color:var(--ice)}
+#guide,#to-menu{width:auto;padding:0 16px;font-size:.91rem}
+#fx[aria-pressed=false] .fx-on,#fx[aria-pressed=true] .fx-off{display:none}
+#fx[aria-pressed=true]{color:var(--ice)}
+#hangar{display:flex;align-items:center;padding-left:calc(var(--pad) * 1.6);pointer-events:none}
+#hangar button{pointer-events:auto}
+.flight-copy{width:min(42vw,620px)}
+.eyeflight,.flight-best span,.flight-stats span,.radar-wrap span,#flight-pace,#flight-status{
+  display:flex;align-items:center;gap:14px;font:.82rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.15em;color:var(--ice)
+}
+.eyeflight:before{content:"";width:45px;height:3px;background:repeating-linear-gradient(115deg,currentColor 0 10px,transparent 10px 13px);transform:skewX(-20deg)}
+.flight-copy h2{margin:clamp(20px,3vh,38px) 0 2.6vh}
+.flight-copy h2 svg{width:100%;height:auto;color:#f7fcff;filter:drop-shadow(0 5px 24px #548bcb2b)}
+.flight-copy p{font-size:clamp(1rem,1.28vw,1.28rem);max-width:25em;line-height:1.65;margin-bottom:clamp(24px,4.6dvh,54px);color:#d1deef;text-wrap:pretty}
+.course-select,.takeoff{display:flex;align-items:center;width:min(100%,445px)}
+.course-select{gap:8px;margin-bottom:16px}
+.course-select button{background:#0a1929ba;border:1px solid var(--edge);flex:1;font-size:.94rem;line-height:1;display:flex;align-items:center;gap:10px;justify-content:center;height:47px;border-radius:7px;color:#d8e1f3;transition:.18s}
+.course-select button:is([aria-pressed=true],:hover){border-color:var(--ice);color:var(--ice);background:#0a3142c9}
+.course-select button[aria-pressed=true]{box-shadow:0 0 15px #30bcff19,inset 0 0 12px #30bcff0f}
+.course-select i{background:currentColor;width:3px;height:7px;position:relative;bottom:-3px;box-shadow:5px -3px #466078,10px -6px #466078;margin-right:10px}
+.course-select i:after,.course-select i:before{position:absolute;bottom:0;content:"";left:5px;width:3px;height:10px;background:#466078}
+.course-select i:after{left:10px;height:13px}
+.course-select button:not(:first-child) i:before,.course-select button:last-child i:after{background:currentColor}
+.takeoff{gap:10%}
+.fly-primary{display:flex;align-items:center;justify-content:center;background:var(--ice);color:#011528;gap:13px;
+ font:700 1.23rem var(--space);height:60px;border-radius:8px;box-shadow:0 5px 36px #23d6ff25;transition:background .2s,transform .2s}
+.fly-primary svg{width:21px;height:21px}
+.fly-primary:hover{background:#aff5ff;transform:translateY(-2px)}
+.fly-primary:active{transform:scale(.98)}
+#launch{width:59%}
+.flight-best{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;row-gap:2px}
+.flight-best span{letter-spacing:.1em;font-size:.77rem;color:#afc1d4;white-space:nowrap}
+.flight-best b{font:700 1.45rem/1.1 var(--space);letter-spacing:.01em}
+.flight-best svg{grid-row:span 2;color:#ffbd72;width:23px;height:23px}
+.flight-keys,.course-map{position:absolute;bottom:max(5dvh,24px)}
+.flight-keys,.flight-keys>span{display:flex;align-items:center;gap:22px;font-size:.875rem;color:var(--pale)}
+.flight-keys>span{gap:9px}
+.flight-keys kbd{padding:4px 8px;border-radius:5px;color:#edf9ff;border:1px solid var(--edge);background:#111e3399;font:.82rem var(--mono)}
+.flight-keys .drag-key{display:none}
+.course-map{right:var(--pad);width:min(31vw,440px)}
+.course-map div{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.course-map strong{font:700 1.05rem var(--space)}
+.course-map span{font:.825rem var(--mono);color:var(--pale)}
+#course-path{width:100%;height:auto;margin-top:9px;stroke-width:1.2;stroke:var(--ice);overflow:visible}
+.flight-hud{pointer-events:none;background:linear-gradient(180deg,#010b1ef2,transparent 23%,transparent 75%,#020915b8)}
+.flight-stats{display:flex;align-items:flex-start;gap:clamp(22px,4vw,70px);position:absolute;left:var(--pad);top:var(--ceiling)}
+.flight-stats b{display:block;font:700 clamp(1.3rem,2.3vw,2rem)/1.2 var(--space)}
+.flight-stats span,.radar-wrap span,#flight-pace,#flight-status{font-size:.77rem;color:#c4dcef;letter-spacing:.11em}
+#shield{display:flex;gap:5px;margin-top:.34em;margin-left:2px}
+#shield i{background:var(--ice);width:20px;height:12px;transform:skewX(-16deg);box-shadow:0 0 12px #47bbff55}
+#shield i.spent{box-shadow:none;background:#ff728455}
+.flight-track{position:absolute;top:0;left:0;right:0;background:#84dfff32;height:4px}
+.flight-track i{display:block;height:100%;background:var(--ice);box-shadow:0 0 12px #35c8ff}
+#flight-status,#flight-pace{position:absolute;bottom:max(var(--ceiling),24px);text-shadow:0 2px 6px #020913;color:#fff}
+#flight-status{left:50%;transform:translateX(-50%);white-space:nowrap}
+#flight-pace{right:var(--pad);color:var(--ice)}
+.radar-wrap{position:absolute;left:var(--pad);bottom:var(--ceiling);display:grid;justify-items:center;gap:5px}
+#flight-radar{width:clamp(78px,13dvh,112px);height:auto}
+#feedback,#countdown{position:absolute;left:50%;top:17%;transform:translateX(-50%);font:700 clamp(1.03rem,2vw,1.65rem) var(--space);white-space:nowrap;text-shadow:0 1px 6px #031024,0 2px 15px #031024}
+#feedback{background:#020b1fbf;border:1px solid #c5edff38;border-radius:7px;padding:5px 13px}
+#feedback:empty{display:none}
+#countdown{top:14%;font-size:clamp(3rem,8vmin,6rem)}
+.report-wrap{display:grid;place-items:center;background:#030b198c;backdrop-filter:blur(9px);padding:16px;overflow:auto;overscroll-behavior:contain}
+.flight-report{width:min(100%,470px);background:#031020e8;border:1px solid var(--edge);box-shadow:0 20px 100px #00101f91;border-radius:19px;padding:clamp(22px,4vw,40px)}
+.flight-report h2{font-size:clamp(2rem,4vw,2.8rem);margin:.35em 0 .48em}
+#report-desc{line-height:1.62;color:#cbdaef;white-space:pre-line;text-wrap:pretty}
+.report-buttons{display:flex;align-items:stretch;gap:10px;margin-top:24px}
+.report-buttons button{font-size:1rem;height:50px}
+#continue{flex:1;padding:0 14px}
+#game-window[data-stage=help] #continue{flex-basis:100%}
+#game-window[data-stage=lost] .eyeflight{color:#ff996f}
+#game-window[data-stage=won] .eyeflight{color:#ffcb73}
+@media(pointer:coarse){
+  .flight-keys .pc-key{display:none}
+  .flight-keys .drag-key{display:flex}
+}
+@media(max-width:1000px){
+  .flight-copy{width:46vw}
+  .course-map{width:37vw}
+  .takeoff{gap:7%}
+  .course-select button{font-size:.88rem}
+}
+@media(max-width:760px),(max-height:540px){
+  #game-window{--pad:16px;--ceiling:max(13px,env(safe-area-inset-top));--unit:40px}
+  #guide{width:var(--unit);padding:0}
+  #guide span,.flight-brand span{display:none}
+  .flight-brand{font-size:1.04rem;gap:6px}
+  .flight-brand img{width:31px}
+  .flight-tools{gap:6px;right:calc(var(--pad) + var(--unit) + 6px)}
+  .course-select{gap:6px;margin-bottom:10px}
+  .course-select button{height:42px;gap:7px}
+  .fly-primary{height:50px}
+  .flight-stats{gap:16px}
+  .flight-stats span,#flight-status,#flight-pace{font-size:.75rem;letter-spacing:.025em}
+  #shield i{height:10px;width:14px}
+  #shield{gap:3px}
+  .radar-wrap span,#flight-pace{display:none}
+  #feedback{top:18%}
+  #flight-status{left:auto;right:var(--pad);transform:none}
+  .report-buttons{flex-wrap:wrap}
+  .report-buttons button{white-space:nowrap}
+}
+@media(max-aspect-ratio:1/1){
+  #hangar{display:block;padding:0 6vw;overflow-y:auto;pointer-events:auto;overscroll-behavior:contain}
+  #game-window:is([data-stage=menu],[data-stage=help]) .flight-vista{height:61%;background-position:69% center}
+  .hangar-shade{background:linear-gradient(#020a1877,transparent 24%,#02091755 35%,#020a18f5 49%,#020915 59%)}
+  .flight-copy,.course-map,.flight-keys{width:min(100%,480px);position:static;margin-inline:auto}
+  .flight-copy{margin-top:max(40dvh,184px)}
+  .flight-copy p{font-size:1rem;line-height:1.5;margin:0 0 2.6dvh}
+  .flight-copy h2{margin:2dvh 0}
+  .flight-copy h2 svg{max-width:min(43dvh,100%)}
+  .takeoff,.course-select{width:100%;max-width:none}
+  .course-map{margin-block:3.2dvh 0;padding:2.1dvh 0;border-top:1px solid var(--edge)}
+  .course-map strong{font-size:1rem}
+  .course-map span{font-size:.77rem}
+  .flight-keys{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+  #course-path{max-height:8dvh;margin-top:8px}
+  .eyeflight{font-size:.77rem}
+  .flight-best{column-gap:8px}
+  .report-buttons button{min-width:116px}
+}
+@media(max-width:390px){
+  .flight-stats{gap:10px}
+  .flight-best svg,.course-select i{display:none}
+  .flight-best{display:flex;flex-direction:column;gap:0;align-items:flex-start}
+  .flight-copy{margin-top:40dvh}
+  .course-map div{gap:6px;flex-wrap:wrap}
+  .report-buttons button,#to-menu{width:100%}
+  #game-window{--pad:11px;--unit:36px}
+}
+@media(max-height:580px) and (min-aspect-ratio:1/1){
+  .flight-copy{margin-top:42px;width:min(48vw,460px)}
+  .flight-copy h2{width:min(84%,50vh);margin:12px 0}
+  .flight-copy p{font-size:1rem;line-height:1.35;margin-bottom:14px}
+  .flight-keys,.eyeflight{display:none}
+  .course-map{bottom:4vh;width:35vw}
+  .course-select button{height:36px}
+  .report-wrap{padding:58px 14px 14px}
+  .flight-report{padding:20px 28px}
+  #countdown{top:13%;font-size:2.3rem}
+}
+@media(max-height:405px) and (orientation:landscape){
+  .course-map,.flight-best svg,.course-select i{display:none}
+  .flight-best{display:block}
+  .flight-copy p{margin-bottom:10px}
+  .flight-copy{width:46vw}
+  .takeoff button{height:42px}
+  #feedback{top:21%}
+}
+@media(max-height:338px) and (orientation:landscape){
+  .flight-copy h2{display:none}
+}
+
+@media(max-aspect-ratio:1/1) and (max-height:740px){
+  #course-path{display:none}
+  .flight-copy p{margin-bottom:15px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:610px){
+  .flight-keys,.eyeflight{display:none}
+  .flight-copy{margin-top:37dvh}
+  .course-map{margin-top:14px}
+}
+@media(max-width:355px){
+  .flight-stats b{font-size:1.04rem}
+  .flight-stats span{font-size:.75rem;letter-spacing:0}
+  .flight-stats{gap:8px}
+  #shield i{width:11px}
+  .report-buttons{flex-direction:column}
+  #continue{min-height:46px}
+}
