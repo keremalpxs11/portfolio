@@ -82,13 +82,13 @@
       </svg>
     </div>
     <div class="suit">
-      <button class="explore" data-launch aria-label="ATMACA oyununu aç" data-label="Play ATMACA">
+      <button class="explore" data-open="arcade" aria-haspopup="dialog" aria-label="Oyunları aç" data-label="Open games">
         <img src="assets/pilot.webp" alt="" width="1122" height="1402" fetchpriority="high" draggable="false">
         <span class="callsign">
           <span><b></b>KAÖ-01</span>
           <svg viewBox="0 0 120 38"><path d="M1 1H82L117 35"/><circle cx="117" cy="35" r="2.5"/></svg>
         </span>
-        <span class="flight-tip"><svg><use href="#game"/></svg> <span data-en="Play ATMACA">ATMACA’yı oyna</span></span>
+        <span class="flight-tip"><svg><use href="#game"/></svg> <span data-en="Games">Oyunlar</span></span>
       </button>
     </div>
     <div class="wrap intro">
@@ -99,7 +99,6 @@
         <a href="#projects" class="btn primary"><svg><use href="#square"/></svg><span data-en="View projects">Projelerimi gör</span></a>
         <button class="btn ghost" data-open="console"><svg><use href="#prompt"/></svg><span data-en="Open terminal">Terminali aç</span></button>
       </div>
-      <a class="play-lunar" href="lunar/index.html"><svg><use href="#shuttle"/></svg><span data-en="Play Lunar Mission">Lunar Mission’ı oyna</span></a>
     </div>
     <div class="wrap bottom">
       <div class="socials">
@@ -307,6 +306,19 @@
       <button class="mini" data-en="Run">Çalıştır</button>
     </form>
     <div class="commands"><button>help</button><button>about</button><button>skills</button><button>projects</button><button>career</button><button>contact</button><button>radar</button><button>network</button><button>launch</button><button>lunar</button><button>clear</button></div>
+  </div>
+</dialog>
+<dialog id="arcade" aria-labelledby="arcade-title">
+  <div class="dialog-head"><h3 id="arcade-title"><svg><use href="#game"/></svg><span data-en="Choose a game">Oyun seç</span></h3></div>
+  <div class="game-list">
+    <button data-launch>
+      <strong>ATMACA</strong>
+      <span data-en="Flight course">Uçuş parkuru</span>
+    </button>
+    <a href="lunar/index.html">
+      <strong>LUNAR MISSION</strong>
+      <span data-en="Assembly and Moon landing">Montaj ve Ay’a iniş</span>
+    </a>
   </div>
 </dialog>
 <dialog id="game-window" data-stage="menu" aria-label="Atmaca uçuş oyunu" data-label="Atmaca flight game">

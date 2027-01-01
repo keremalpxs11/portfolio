@@ -86,6 +86,10 @@ $$("dialog").forEach(dialog=>{
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
   });
 });
+// Seçim ekranını oyun başlamadan önce kapat.
+$("#arcade").addEventListener("click", event => {
+  if(event.target.closest("[data-launch], a")) $("#arcade").close();
+}, true);
 $$("[data-open]").forEach(button=>button.onclick=()=>document.getElementById(button.dataset.open).showModal());
 
 // Örnek kod bir derleyiciye gönderilmez.
@@ -251,7 +255,7 @@ function execute(raw){
   if(cmd==="lunar")location.href="lunar/index.html?lang="+language;
   if(cmd==="launch"){
     $("#console").close();
-    $(".explore").click();
+    $("#arcade [data-launch]").click();
   }
 }
 $("#shell").onsubmit=e=>{e.preventDefault();execute($("#command").value);};

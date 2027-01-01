@@ -73,14 +73,14 @@ nav a[aria-current]:after{transform:scaleX(1)}
 .path .dash{stroke-dasharray:2 9;stroke:#b1edff91}
 .path .bead,.callsign circle{fill:#fff;stroke:#64ebff;filter:drop-shadow(0 0 5px #06caff) drop-shadow(0 0 8px #23cdff)}
 .suit{width:var(--actor);z-index:1;will-change:transform}
-.explore{width:100%;display:block;position:relative;cursor:crosshair;animation:float 8s ease-in-out infinite}
+.explore{width:100%;display:block;position:relative;cursor:pointer;animation:float 8s ease-in-out infinite}
 .explore img{width:100%;height:auto;filter:drop-shadow(3px 15px 23px #0006);transition:filter .42s}
 .explore:hover img{filter:drop-shadow(0 0 23px #49bcff45) brightness(1.07)}
 .callsign{position:absolute;top:6%;left:17%;width:32%;font:400 .8rem var(--mono);letter-spacing:.12em;color:#dcf7ff;text-shadow:0 1px 6px #000}
 .callsign span{display:flex;align-items:center;gap:10px;padding:0 0 7px 3px;white-space:nowrap}
 .callsign b{border-radius:50%;width:6px;height:6px;background:#6df5ff;box-shadow:0 0 10px #33e7ff;animation:ping 3s infinite}
 .callsign svg{width:100%;height:auto;stroke:#b0e7ffb0;stroke-width:1;overflow:visible}
-.flight-tip{display:flex;align-items:center;gap:10px;position:absolute;left:50%;top:56%;color:white;background:#030c1ddd;padding:10px 17px;border:1px solid #adeaff88;border-radius:99px;opacity:0;transition:.28s;white-space:nowrap;transform:translate(-50%,8px);font-size:.9rem;backdrop-filter:blur(8px)}
+.flight-tip{display:flex;align-items:center;gap:10px;position:absolute;left:50%;top:79%;color:white;background:#030c1ddd;padding:10px 17px;border:1px solid #adeaff88;border-radius:99px;opacity:1;transition:.28s;white-space:nowrap;transform:translate(-50%,0);font-size:.9rem;backdrop-filter:blur(8px)}
 .explore:is(:hover,:focus-visible) .flight-tip{opacity:1;transform:translate(-50%,0)}
 @keyframes ping{50%{box-shadow:0 0 0 6px #5bdfff22,0 0 12px #2cdfff}}
 @keyframes float{0%,100%{transform:translateY(-1%) rotate(-3deg)}50%{transform:translateY(1.7%) rotate(1deg)}}
@@ -289,7 +289,8 @@ textarea{resize:vertical}
   .suit{transform:translate(-50%,-50%) rotate(9deg)}
   .scene{width:calc(var(--actor)*2.15)}
   .callsign{top:19%;left:-48%;width:53%;font-size:.75rem;transform:rotate(-9deg)}
-  .flight-tip{display:none}
+  .flight-tip{top:55%;left:-21%;transform:translate(-50%,0) rotate(-9deg);padding:9px 12px;font-size:.81rem;gap:6px}
+  .explore:is(:hover,:focus-visible) .flight-tip{transform:translate(-50%,0) rotate(-9deg)}
   .intro{padding:0}
   .intro>*{max-width:100%!important}
   .intro h1{font-size:clamp(3.6rem,min(15.1vw,8.75svh),5.4rem);margin:.22em 0 .28em -.04em;line-height:1.01}
@@ -436,16 +437,25 @@ footer .wrap { align-items:center; flex-wrap:wrap; gap:20px }
   .skill-row{grid-template-columns:1fr;gap:4px;padding:13px 0}
   .skill-row p{font-size:.91rem}
 }
-.play-lunar{margin-top:19px;display:flex;align-items:center;gap:9px;color:var(--blue);font-weight:700;font-size:.98rem;padding:6px 0}
-.play-lunar:hover{text-decoration:underline;text-underline-offset:6px}
 .lunar-poster{background:linear-gradient(90deg,#01091633,#000a2088),url(lunar/moon.webp) center/cover}
 .lunar-poster strong{font:700 clamp(1.8rem,3.4vw,4rem) var(--space);transform:skew(-10deg);letter-spacing:-.025em;text-shadow:0 3px 12px #001}
 .lunar-poster span{color:#65e5ff}
 @media(max-width:720px){
- .intro .play-lunar{margin:9px auto 0}
- .hero{min-height:max(790px,100svh)}
  .choices button{flex:1}
  .choices strong{font-size:.82rem;overflow-wrap:anywhere}
 }
 
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
+
+.flight-tip svg{width:20px;height:20px;color:#73ddff}
+.explore:is(:hover,:focus-visible) .flight-tip{border-color:#71deff;box-shadow:0 0 22px #3bd6ff40}
+.game-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:20px}
+.game-list>*{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;min-height:185px;border-radius:12px;border:1px solid #86bad84a;padding:17px;background:linear-gradient(transparent 14%,#020918f5 98%),url(assets/vadi.webp) center/cover;color:#fff;text-align:left;transition:border-color .2s}
+.game-list a{background-image:linear-gradient(transparent 14%,#020918f5 98%),url(lunar/moon.webp)}
+.game-list>*:is(:hover,:focus-visible){border-color:#73ddff}
+.game-list strong{font:700 1.19rem var(--space);letter-spacing:.03em}
+.game-list span{color:#a2eaff;font-size:.85rem}
+@media(max-width:520px){
+ .game-list{grid-template-columns:1fr;padding:14px}
+ .game-list>*{min-height:123px}
+}
